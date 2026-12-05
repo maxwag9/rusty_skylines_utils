@@ -1,6 +1,6 @@
 [package]
 name = "rusty_skylines_utils"
-version = "0.9.4-b"
+version = "0.9.4-c"
 edition = "2024"
 
 [dependencies]

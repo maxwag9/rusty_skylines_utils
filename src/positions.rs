@@ -226,6 +226,22 @@ impl WorldPos {
         }
     }
     #[inline]
+    pub fn from_dvec2(fpos: DVec2) -> Self {
+        let chunk_size = chunk_size() as f64;
+
+        let cx = (fpos.x / chunk_size).floor() as i32;
+        let cz = (fpos.y / chunk_size).floor() as i32;
+
+        Self {
+            chunk: ChunkCoord { x: cx, z: cz },
+            local: LocalPos {
+                x: (fpos.x - cx as f64 * chunk_size) as f32,
+                y: 0.0,
+                z: (fpos.y - cz as f64 * chunk_size) as f32,
+            },
+        }
+    }
+    #[inline]
     pub fn to_relative_pos(&self, rel: WorldPos) -> Vec3 {
         let cs = chunk_size() as f64;
 
